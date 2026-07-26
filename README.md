@@ -1,6 +1,6 @@
 # ☕ سامانه رزرو و مدیریت کافه‌ها و رستوران‌ها
 
-پروژه پایانی مقطع کارشناسی مهندسی کامپیوتر — یک سامانه‌ی کامل، مدرن و ریسپانسیو برای رزرو آنلاین میز در کافه‌ها و رستوران‌ها، به همراه نقشه‌ی تعاملی و احراز هویت پیامکی (OTP).
+یک سامانه‌ی کامل، مدرن و ریسپانسیو برای رزرو آنلاین میز در کافه‌ها و رستوران‌ها، به همراه نقشه‌ی تعاملی و احراز هویت پیامکی (OTP).
 
 ![Tech Stack](https://img.shields.io/badge/Next.js-14-black) ![Prisma](https://img.shields.io/badge/Prisma-5-blue) ![Tailwind](https://img.shields.io/badge/Tailwind-3-38bdf8) ![Leaflet](https://img.shields.io/badge/Leaflet-1.9-green)
 
