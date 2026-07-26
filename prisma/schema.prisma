@@ -1,0 +1,73 @@
+// Prisma schema for Cafe Reservation System
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+/// کاربران سامانه (مشتریان و مدیران کافه)
+model User {
+  id        String   @id @default(cuid())
+  phone     String   @unique
+  name      String?
+  role      String   @default("user") // "user" | "admin"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  reservations Reservation[]
+}
+
+/// کافه‌ها و رستوران‌ها
+model Cafe {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  address     String
+  district    String?
+  phone       String?
+  lat         Float
+  lng         Float
+  image       String?
+  menu        String? // منو به صورت متن ساده (هر آیتم در یک خط)
+  tablesCount Int      @default(10)
+  openTime    String   @default("08:00")
+  closeTime   String   @default("23:00")
+  rating      Float    @default(4.5)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  reservations Reservation[]
+}
+
+/// رزروهای میز
+model Reservation {
+  id           String   @id @default(cuid())
+  trackingCode String   @unique
+  userId       String
+  cafeId       String
+  date         String // تاریخ شمسی به صورت رشته: "1403/01/15"
+  time         String // ساعت رزرو: "20:30"
+  guests       Int
+  status       String   @default("pending") // "pending" | "confirmed" | "cancelled"
+  note         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cafe Cafe @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+}
+
+/// کدهای یکبار مصرف احراز هویت (OTP)
+model OtpCode {
+  id        String   @id @default(cuid())
+  phone     String
+  code      String
+  verified  Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}

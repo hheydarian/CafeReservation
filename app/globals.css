@@ -1,0 +1,126 @@
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css");
+@import url("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-vazir: "Vazirmatn", "Tahoma", "Arial", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-vazir);
+  background-color: #fafaf9;
+  color: #1c1917;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* پشتیبانی کامل از RTL */
+html {
+  direction: rtl;
+}
+
+body {
+  direction: rtl;
+}
+
+/* سفارشی‌سازی اسکرول‌بار */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+/* استایل‌های Leaflet برای RTL و تمیزتر شدن */
+.leaflet-container {
+  font-family: var(--font-vazir) !important;
+  direction: rtl;
+  border-radius: 1rem;
+  z-index: 0;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+  padding: 4px;
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px;
+  line-height: 1.6;
+}
+
+.leaflet-popup-close-button {
+  font-size: 22px !important;
+  padding: 6px 8px 6px 0 !important;
+}
+
+/* مارکر سفارشی برای کافه‌ها */
+.custom-cafe-marker {
+  background: transparent;
+  border: none;
+}
+
+/* لایه‌های کامپوننت */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-2.5 font-medium text-white shadow-sm transition-all hover:bg-primary-700 hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-2.5 font-medium text-stone-700 shadow-sm transition-all hover:bg-stone-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium text-stone-600 transition-all hover:bg-stone-100 active:scale-95;
+  }
+
+  .card {
+    @apply rounded-2xl border border-stone-200 bg-white shadow-card transition-all hover:shadow-lg;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-stone-800 outline-none transition-all placeholder:text-stone-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+}
+
+/* انیمیشن‌های اضافی */
+.animate-pulse-slow {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* جلوگیری از لرزش اسکرول با مودال */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* استایل متن انتخابی */
+::selection {
+  background-color: #f9e8cc;
+  color: #6d3a16;
+}
